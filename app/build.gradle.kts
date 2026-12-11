@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.resolvecommunity.awaydoomscrollin"
+    namespace = "com.thumbcurfew.app"
     compileSdk = 36
 
     val githubKeystoreFile = file("release.keystore")
@@ -26,11 +26,11 @@ android {
         !playKeyPassword.isNullOrBlank()
 
     defaultConfig {
-        applicationId = "com.resolvecommunity.awaydoomscrollin"
+        applicationId = "com.thumbcurfew.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
-        versionName = "1.5.0"
+        versionCode = 1
+        versionName = "1.0.0"
     }
     dependenciesInfo {
         includeInApk = false
@@ -76,17 +76,6 @@ android {
     lint {
         abortOnError = true
     }
-    bundle {
-        // The language is chosen inside the app, not only from the phone. Play
-        // would otherwise install just the phone's language and the others
-        // would fall back to English.
-        language {
-            enableSplit = false
-        }
-    }
-    testOptions {
-        unitTests.isIncludeAndroidResources = true
-    }
     kotlinOptions {
         jvmTarget = "1.8"
     }
@@ -113,10 +102,6 @@ android {
         }
 }
 
-tasks.withType<Test>().configureEach {
-    systemProperty("user.language", "en")
-    systemProperty("user.country", "US")
-}
 
 dependencies {
     implementation("androidx.core:core-splashscreen:1.0.1")
@@ -128,7 +113,4 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("androidx.test:core:1.5.0")
-    testImplementation("org.robolectric:robolectric:4.12.2")
 }

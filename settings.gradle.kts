@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "AntiDoomscrolling"
+rootProject.name = "ThumbCurfew"
 include(":app")
